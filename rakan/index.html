@@ -101,6 +101,7 @@ footer{position:relative;z-index:1;text-align:center;padding:40px 20px calc(30px
 .lk.c .ic{background:var(--t);color:#fff}
 .lk.m .ic{background:rgba(255,255,255,.18);color:#fff}.lk.m:hover{background:var(--t2)}
 /* beige animated ground */
+html{background:#f6ede2}
 body{background:linear-gradient(135deg,#fbf7f1,#f1e3d2,#f8eee3,#ecdcc7,#fbf7f1);background-size:400% 400%;background-attachment:fixed;color:var(--ink);animation:bgm 22s ease-in-out infinite}
 @keyframes bgm{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .hero::before{animation:wm 14s ease-in-out infinite}
@@ -134,6 +135,44 @@ footer{color:var(--ink)}
 @keyframes drp2{0%{transform:translate(0,0);opacity:1}100%{transform:translate(10px,-7px);opacity:0}}
 @keyframes drp3{0%{transform:translate(0,0);opacity:1}100%{transform:translate(-3px,-12px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.pour *{animation:none!important}.pour .stm path{opacity:.25}.pour .rip,.pour .drp{display:none}}
+/* ===== أزرار بنمط تنوركو (زجاجية) بألوان راكان ===== */
+.divider{display:flex;align-items:center;justify-content:center;gap:12px;max-width:520px;margin:18px auto 14px;padding:0 22px;font-weight:700;color:var(--t);position:relative;z-index:1}
+.divider::before,.divider::after{content:"";flex:1;max-width:90px;height:1px;background:linear-gradient(90deg,transparent,rgba(153,68,39,.6),transparent)}
+.links{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;max-width:520px!important;margin:0 auto!important;padding:0 18px!important;grid-auto-flow:dense;position:relative;z-index:1}
+.link-btn{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:112px;padding:18px 10px 16px;border-radius:20px;font-size:15px;font-weight:700;color:var(--ink);text-decoration:none;
+  position:relative;overflow:hidden;isolation:isolate;cursor:pointer;
+  background:linear-gradient(145deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.7) 50%,rgba(255,250,244,.6) 100%);
+  border:1px solid rgba(153,68,39,.16);border-top-color:rgba(255,255,255,.95);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 10px 24px rgba(120,45,20,.14);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;animation:fadeUp .6s cubic-bezier(.2,.7,.2,1) both}
+.link-btn::before{content:"";position:absolute;inset:0 0 55% 0;z-index:-1;pointer-events:none;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0))}
+.link-btn::after{content:"";position:absolute;top:0;bottom:0;width:60%;left:-80%;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);animation:glassSweep 7s ease-in-out infinite;animation-delay:calc(var(--d,0) * 1s)}
+.links>.link-btn:nth-child(2n)::after{--d:.6}.links>.link-btn:nth-child(3n)::after{--d:1.3}
+@keyframes glassSweep{0%,70%{left:-80%}100%{left:130%}}
+.link-btn:hover{transform:translateY(-3px);border-color:rgba(153,68,39,.35);box-shadow:inset 0 1px 1px #fff,0 16px 30px rgba(120,45,20,.22)}
+.link-btn:active{transform:scale(.97)}
+.link-btn .label{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;line-height:1.35}
+.link-btn .label small{display:block;font-size:11.5px;font-weight:500;opacity:.65}
+.link-btn .icon{width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--t);
+  background:linear-gradient(145deg,#fff,#f6ece3);border:1px solid rgba(153,68,39,.18);box-shadow:inset 0 1px 1px #fff,0 6px 14px rgba(120,45,20,.14)}
+.link-btn .icon svg{width:24px;height:24px;display:block;border-radius:5px}
+.link-btn .arrow{display:none}
+.links>.link-btn:first-child{grid-column:1/-1;flex-direction:row;justify-content:space-between;min-height:84px;padding:18px 22px;font-size:20px;font-weight:900;color:#fff;
+  background:linear-gradient(135deg,#b2502f 0%,#994427 50%,#7f3720 100%);border:1px solid rgba(255,230,210,.5);box-shadow:inset 0 1px 2px rgba(255,255,255,.35),0 14px 32px rgba(153,68,39,.38)}
+.links>.link-btn:first-child::before{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0))}
+.links>.link-btn:first-child::after{background:linear-gradient(105deg,transparent,rgba(255,255,255,.3),transparent)}
+.links>.link-btn:first-child .label{flex-direction:row;gap:14px}
+.links>.link-btn:first-child .icon{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.45);color:#fff;box-shadow:none}
+.links>.link-btn:first-child .arrow{display:block;opacity:.85;font-size:26px;font-weight:900}
+.links>.link-btn.map-btn{grid-column:1/-1;flex-direction:column;align-items:stretch;min-height:0;padding:16px 20px}
+.map-btn .top-row{display:flex;align-items:center;justify-content:space-between;width:100%}
+.map-btn .label{flex-direction:row;gap:12px;text-align:start}
+.map-btn .arrow{display:block;opacity:.6;font-size:18px}
+.map-btn .address{text-align:start;margin-top:6px;font-size:13px;font-weight:400;opacity:.75}
+.link-btn.soon{cursor:default;opacity:.6}.link-btn.soon:hover{transform:none}
+.links>.link-btn:nth-child(n+2){animation-delay:calc(.15s + .05s * var(--i,0))}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.link-btn,.link-btn::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -173,19 +212,30 @@ footer{color:var(--ink)}
     </div>
   </section>
 
-  <section class="links" id="contact">
-    <a class="lk m" href="menu.html"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 3.5h11a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2z"/><path d="M5 18.5a2 2 0 0 1 2-2h11M9 8h5M9 11.5h5"/></svg></span><span class="tx">المنيو<small>أضف إلى العربة واطلب عبر واتساب</small></span></a>
-    <a class="lk w" href="https://wa.me/971501421400" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></span><span class="tx">واتساب<small><span dir="ltr">050 142 1400</span></small></span></a>
-    <a class="lk c" href="tel:+971501421400"><span class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span class="tx">اتصال<small><span dir="ltr">050 142 1400</span></small></span></a>
-    <a class="lk f" href="https://www.facebook.com/share/1SxjWQDzwK/?mibextid=wwXIfr" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></span><span class="tx">فيسبوك</span></a>
-    <a class="lk " href="https://maps.app.goo.gl/k8up2QvXRwU6KZQd8?g_st=ic" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg></span><span class="tx">موقعنا<small>العين</small></span></a>
-    <a class="lk g" href="https://maps.app.goo.gl/k8up2QvXRwU6KZQd8?g_st=ic" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" style="stroke:none"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14a6 6 0 0 1 0-3.9V7.5H3.1a10 10 0 0 0 0 9z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.5L6.4 10C7.2 7.7 9.4 5.9 12 5.9z"/></svg></span><span class="tx">قيّمنا على جوجل<small>★★★★★</small></span></a>
-  </section>
+  <div class="divider">— تواصلوا معنا —</div>
+  <div class="links" id="contact">
+    <a data-k="menu" class="link-btn" href="menu.html"><span class="label"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h11a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2z"/><path d="M5 18.5a2 2 0 0 1 2-2h11M9 8h5M9 11.5h5"/></svg></span><span>المنيو</span></span><span class="arrow">‹</span></a>
+    <a data-k="greview" class="link-btn" href="https://maps.app.goo.gl/k8up2QvXRwU6KZQd8?g_st=ic" target="_blank" rel="noopener"><span class="label"><span class="icon"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.6 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.1 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 16 19 13 24 13c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.1 29.5 4 24 4c-7.4 0-13.8 4.2-17.7 10.7z"/><path fill="#4CAF50" d="M24 44c5.4 0 10.3-2.1 14-5.5l-6.5-5.3C29.4 34.9 26.8 36 24 36c-5.3 0-9.7-3.4-11.3-8.1l-6.6 5C9.9 39.6 16.4 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.3 5.7l6.5 5.3C41.3 36.6 44 30.9 44 24c0-1.3-.1-2.7-.4-3.5z"/></svg></span><span>قيّمنا على جوجل</span></span><span class="arrow">‹</span></a>
+    <a data-k="whatsapp" class="link-btn" href="https://wa.me/971501421400" target="_blank" rel="noopener"><span class="label"><span class="icon"><svg viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.8 14.2c-.3.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5.3.7.9 2.2 1 2.4.1.2.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.3-.5.5-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.4 1.5 2.7 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.2.5.2.6.4.1.2.1.7-.2 1.3z"/></svg></span><span>واتساب</span></span><span class="arrow">‹</span></a>
+    <a data-k="call" class="link-btn" href="tel:+971501421400"><span class="label"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span>اتصل بنا</span></span><span class="arrow">‹</span></a>
+    <a data-k="instagram" class="link-btn soon" aria-disabled="true"><span class="label"><span class="icon"><svg viewBox="0 0 24 24"><defs><radialGradient id="igGrad" cx="30%" cy="107%" r="150%"><stop offset="0%" stop-color="#fdf497"/><stop offset="5%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect x="1" y="1" width="22" height="22" rx="6" fill="url(#igGrad)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="17.3" cy="6.7" r="1.15" fill="#fff"/></svg></span><span>إنستغرام<small>قريباً</small></span></span><span class="arrow">‹</span></a>
+    <a data-k="snapchat" class="link-btn soon" aria-disabled="true"><span class="label"><span class="icon"><svg viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#FFFC00"/><path fill="#111" d="M12 5c-2.3 0-4.1 1.9-4.1 4.3v1.1c0 .2-.1.3-.3.4l-.9.4c-.2.1-.4.3-.4.5s.2.4.4.5l.9.4c.2.1.3.3.2.5-.1.4-.4.9-.7 1.3-.3.3-.6.6-1 .8-.2.1-.2.3-.1.4.2.3.7.5 1.2.6.05.2.1.5.3.6.3.2.8.1 1.2 0 .4-.1.8-.2 1.3-.2s.9.1 1.3.2c.4.1.9.2 1.2 0 .2-.1.25-.4.3-.6.5-.1 1-.3 1.2-.6.1-.1.1-.3-.1-.4-.4-.2-.7-.5-1-.8-.3-.4-.6-.9-.7-1.3-.1-.2 0-.4.2-.5l.9-.4c.2-.1.4-.3.4-.5s-.2-.4-.4-.5l-.9-.4c-.2-.1-.3-.2-.3-.4V9.3C16.1 6.9 14.3 5 12 5z"/></svg></span><span>سناب شات<small>قريباً</small></span></span><span class="arrow">‹</span></a>
+    <a data-k="tiktok" class="link-btn soon" aria-disabled="true"><span class="label"><span class="icon"><svg viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#010101"/><path fill="#25F4EE" d="M15.6 8.3c.6 1 1.6 1.7 2.7 1.9v1.9c-1 0-1.9-.3-2.7-.8v4.2c0 2.1-1.7 3.8-3.8 3.8s-3.8-1.7-3.8-3.8 1.7-3.8 3.8-3.8c.2 0 .4 0 .6.05v2c-.2-.06-.4-.1-.6-.1-1 0-1.85.8-1.85 1.85s.85 1.85 1.85 1.85 1.9-.8 1.9-1.85V5.5h1.9c.05.6.2 1.2.5 1.7z" transform="translate(-.3,-.3)"/><path fill="#FE2C55" d="M15.6 8.3c.6 1 1.6 1.7 2.7 1.9v1.9c-1 0-1.9-.3-2.7-.8v4.2c0 2.1-1.7 3.8-3.8 3.8s-3.8-1.7-3.8-3.8 1.7-3.8 3.8-3.8c.2 0 .4 0 .6.05v2c-.2-.06-.4-.1-.6-.1-1 0-1.85.8-1.85 1.85s.85 1.85 1.85 1.85 1.9-.8 1.9-1.85V5.5h1.9c.05.6.2 1.2.5 1.7z" transform="translate(.3,.3)"/><path fill="#fff" d="M15.6 8.3c.6 1 1.6 1.7 2.7 1.9v1.9c-1 0-1.9-.3-2.7-.8v4.2c0 2.1-1.7 3.8-3.8 3.8s-3.8-1.7-3.8-3.8 1.7-3.8 3.8-3.8c.2 0 .4 0 .6.05v2c-.2-.06-.4-.1-.6-.1-1 0-1.85.8-1.85 1.85s.85 1.85 1.85 1.85 1.9-.8 1.9-1.85V5.5h1.9c.05.6.2 1.2.5 1.7z"/></svg></span><span>تيك توك<small>قريباً</small></span></span><span class="arrow">‹</span></a>
+    <a data-k="facebook" class="link-btn" href="https://www.facebook.com/share/1SxjWQDzwK/?mibextid=wwXIfr" target="_blank" rel="noopener"><span class="label"><span class="icon"><svg viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#1877F2"/><path fill="#fff" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></span><span>فيسبوك</span></span><span class="arrow">‹</span></a>
+    <a data-k="vcard" class="link-btn" id="vcard-btn" href="#"><span class="label"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg></span><span>حفظ جهة الاتصال</span></span><span class="arrow">‹</span></a>
+    <a data-k="map" class="link-btn map-btn" href="https://maps.app.goo.gl/k8up2QvXRwU6KZQd8?g_st=ic" target="_blank" rel="noopener"><span class="top-row"><span class="label"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg></span><span>الموقع — افتح الخريطة</span></span><span class="arrow">‹</span></span><span class="address">راكان — العين، الإمارات العربية المتحدة</span></a>
+  </div>
 </main>
 
 <footer>© 2026 راكان — Rakan</footer>
 
 
 
+<script>
+document.querySelectorAll('.links>.link-btn').forEach((b,i)=>b.style.setProperty('--i',i));
+document.getElementById('vcard-btn').onclick=e=>{e.preventDefault();
+ const v=['BEGIN:VCARD','VERSION:3.0','FN:Rakan - راكان','ORG:Rakan','TEL;TYPE=CELL:+971501421400','URL:https://www.facebook.com/share/1SxjWQDzwK/?mibextid=wwXIfr','URL:https://maps.app.goo.gl/k8up2QvXRwU6KZQd8?g_st=ic','ADR;TYPE=WORK:;;;Al Ain;;;United Arab Emirates','END:VCARD'].join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard;charset=utf-8'}));a.download='Rakan.vcf';document.body.appendChild(a);a.click();a.remove()};
+</script>
 </body>
 </html>

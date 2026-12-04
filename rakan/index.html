@@ -112,6 +112,10 @@ header{background:#7f3720;border-bottom:1px solid rgba(251,247,241,.15)}
 .lk.m{background:#f1dfc8;color:var(--ink);box-shadow:0 8px 24px rgba(40,10,4,.35)}
 .lk.m .ic{background:var(--t);color:var(--b)}.lk.m:hover{background:#fff}
 footer{color:var(--b)}
+/* rising steam */
+.pour .stm path{fill:none;stroke:#fbf1e6;stroke-width:3.2;stroke-linecap:round;opacity:0;animation:stm 4.6s ease-in-out infinite}
+.pour .stm .s2{animation-delay:1.2s}.pour .stm .s3{animation-delay:2.3s;stroke-width:2.4}.pour .stm .s4{animation-delay:3.4s;stroke-width:2.4}
+@keyframes stm{0%{transform:translateY(14px) scaleY(.7);opacity:0}25%{opacity:.65}70%{opacity:.35}100%{transform:translateY(-30px) scaleY(1.1);opacity:0}}
 /* pouring animation */
 .himg .pour{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .pour .strm{fill:none;stroke:url(#tg);stroke-width:4.5;stroke-linecap:round;opacity:.85}
@@ -126,7 +130,7 @@ footer{color:var(--b)}
 @keyframes drp{0%{transform:translate(0,0);opacity:1}100%{transform:translate(-9px,-9px);opacity:0}}
 @keyframes drp2{0%{transform:translate(0,0);opacity:1}100%{transform:translate(10px,-7px);opacity:0}}
 @keyframes drp3{0%{transform:translate(0,0);opacity:1}100%{transform:translate(-3px,-12px);opacity:0}}
-@media(prefers-reduced-motion:reduce){.pour *{animation:none!important}.pour .rip,.pour .drp{display:none}}
+@media(prefers-reduced-motion:reduce){.pour *{animation:none!important}.pour .stm path{opacity:.25}.pour .rip,.pour .drp{display:none}}
 </style>
 </head>
 <body>
@@ -147,6 +151,13 @@ footer{color:var(--b)}
     
       <svg class="pour" viewBox="0 0 435 288" aria-hidden="true">
         <defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3261a"/><stop offset="1" stop-color="#7d140c"/></linearGradient></defs>
+        <filter id="sb" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>
+        <g class="stm" filter="url(#sb)">
+          <path d="M182 190C172 172 192 160 182 142S188 118 180 104"/>
+          <path class="s2" d="M244 190C254 172 234 160 244 142S238 118 246 104"/>
+          <path class="s3" d="M198 188C190 174 206 164 198 150S204 130 197 118"/>
+          <path class="s4" d="M232 188C240 174 226 164 233 150S228 132 235 120"/>
+        </g>
         <path class="strm" d="M227 103C221 112 214 138 212 206"/>
         <path class="flow" d="M227 103C221 112 214 138 212 206"/>
         <path class="flow f2" d="M227 103C221 112 214 138 212 206"/>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>لوحة تحكم منيو راكان</title>
+<link rel="icon" href="img/emblem-brown.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF7F1;--card:#fff;--line:#EAD9CB;--ink:#4D1A1A;--muted:#86675A;--orange:#994427;--green:#25A35A;--red:#C23B3B;--pill:#F6ECE3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Tajawal",system-ui,Tahoma,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;
+  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+button,input,select,textarea{font-family:inherit;font-size:15px}
+button{cursor:pointer}
+.hide{display:none!important}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+
+/* login */
+.login{max-width:380px;margin:9vh auto 0;background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:26px 22px;text-align:center}
+.login img{width:76px;height:76px;object-fit:contain;margin:0 auto 10px}
+.login h1{font-size:21px;font-weight:900;margin-bottom:4px}
+.login p{font-size:13px;color:var(--muted);font-weight:700;margin-bottom:18px}
+label{display:block;text-align:right;font-size:13.5px;font-weight:800;margin:12px 0 5px}
+input[type=text],input[type=email],input[type=password],input[type=number],select,textarea{width:100%;padding:10px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--orange)}
+textarea{min-height:64px;resize:vertical}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:800;background:var(--orange);color:#fff;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.green{background:var(--green)}
+.btn.red{background:#fff;color:var(--red);border:1.5px solid #F2C9C9}
+.btn.sm{padding:6px 11px;font-size:13.5px;border-radius:10px}
+.btn:disabled{opacity:.55;cursor:default}
+.full{width:100%;margin-top:18px}
+.err{color:var(--red);font-weight:800;font-size:13.5px;margin-top:10px;min-height:20px}
+
+/* top */
+.top{position:sticky;top:0;z-index:10;background:var(--orange);color:#fff;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.top-in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.top h1{font-size:18px;font-weight:900;flex:1}
+.top a,.top button{color:#fff;background:rgba(255,255,255,.18);border:0;border-radius:10px;padding:7px 12px;font-weight:800;font-size:13.5px;text-decoration:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 6px}
+.banner{background:#fff;border:1.5px dashed var(--orange);border-radius:18px;padding:16px;margin:14px 0;font-weight:800;line-height:1.8}
+.banner p{font-size:13.5px;color:var(--muted);font-weight:700;margin-bottom:10px}
+
+/* sections */
+.sec{background:#fff;border:1.5px solid var(--line);border-radius:20px;margin-top:16px;overflow:hidden}
+.sec-h{display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--pill);border-bottom:1.5px solid var(--line)}
+.sec-h h2{font-size:18px;font-weight:900;flex:1}
+.sec-h small{font-size:12px;color:var(--muted);font-weight:700;margin-inline-start:6px}
+.item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1.5px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item.off{opacity:.5}
+.th{width:58px;height:58px;border-radius:12px;object-fit:cover;background:var(--orange);flex:none}
+.th.none{display:grid;place-items:center;color:#fff;font-size:11px;font-weight:800}
+.info{flex:1;min-width:0}
+.info b{display:block;font-size:15px;font-weight:900;line-height:1.4}
+.info span{font-size:12.5px;color:var(--muted);font-weight:700}
+.ia{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:210px}
+.mv{display:flex;flex-direction:column;gap:3px}
+.mv button{width:28px;height:22px;border:1.5px solid var(--line);background:#fff;border-radius:7px;font-size:11px;line-height:1}
+.item{flex-wrap:wrap}
+@media(max-width:560px){.ia{max-width:none;width:100%;justify-content:flex-start;padding-inline-start:38px}}
+.emptysec{padding:14px;font-size:13.5px;color:var(--muted);font-weight:700}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(60,20,12,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+@media(min-width:640px){.modal{align-items:center}.sheet{border-radius:22px}}
+.sheet h3{font-size:19px;font-weight:900;margin-bottom:4px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg label{margin:0;flex:1;min-width:96px}
+.seg input{display:none}
+.seg span{display:block;text-align:center;border:1.5px solid var(--line);border-radius:10px;padding:8px 6px;font-weight:800;font-size:13.5px;cursor:pointer}
+.seg input:checked+span{background:var(--orange);border-color:var(--orange);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sz{display:grid;grid-template-columns:1fr 110px 38px;gap:6px;margin-top:6px}
+.sz button{border:1.5px solid #F2C9C9;background:#fff;color:var(--red);border-radius:10px;font-weight:900}
+.imgbox{display:flex;align-items:center;gap:12px;margin-top:4px}
+.imgbox img{width:96px;height:96px;border-radius:14px;object-fit:cover;background:var(--pill);border:1.5px solid var(--line)}
+.chk{display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:800;font-size:14px}
+.chk input{width:20px;height:20px;accent-color:var(--orange)}
+.acts{display:flex;gap:8px;margin-top:20px}
+.acts .btn{flex:1}
+.hint{font-size:12px;color:var(--muted);font-weight:700;margin-top:4px}
+
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-weight:800;font-size:14px;z-index:99;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<!-- تسجيل الدخول -->
+<div id="loginView" class="wrap">
+  <form class="login" id="loginForm">
+    <img src="img/emblem-brown.png" alt="">
+    <h1>لوحة تحكم المنيو</h1>
+    <p>راكان — الشاي الفاخر</p>
+    <input id="em" type="hidden" value="admin@tanourko-menu.com" autocomplete="username">
+    <label for="pw">كلمة المرور</label>
+    <input id="pw" type="password" required autocomplete="current-password">
+    <button class="btn full" id="loginBtn">دخول</button>
+    <div class="err" id="loginErr"></div>
+  </form>
+</div>
+
+<!-- اللوحة -->
+<div id="appView" class="hide">
+  <div class="top"><div class="top-in">
+    <h1>لوحة تحكم المنيو</h1>
+    <a href="menu.html" target="_blank">فتح المنيو</a>
+    <a href="index.html" target="_blank">الموقع</a>
+    <button id="logout">خروج</button>
+  </div></div>
+  <div class="wrap">
+    <div class="tools">
+      <button class="btn" id="addItem">+ صنف جديد</button>
+      <button class="btn ghost" id="addSec">+ قسم جديد</button>
+    </div>
+    <div id="seedBox" class="banner hide">
+      المنيو فارغ في قاعدة البيانات
+      <p>اضغط الزر لنسخ كل أصناف المنيو الحالي بصورها وأسعارها، وبعدها تقدر تعدّل وتضيف وتحذف.</p>
+      <button class="btn green" id="seedBtn">استيراد المنيو الحالي</button>
+    </div>
+    <div id="list"></div>
+  </div>
+</div>
+
+<!-- نافذة الصنف -->
+<div class="modal hide" id="itemModal">
+  <form class="sheet" id="itemForm">
+    <h3 id="itemTitle">صنف جديد</h3>
+    <label for="fSec">القسم</label>
+    <select id="fSec" required></select>
+    <label for="fName">اسم الصنف</label>
+    <input id="fName" type="text" required>
+
+    <label>طريقة السعر</label>
+    <div class="seg">
+      <label><input type="radio" name="ptype" value="one" checked><span>سعر واحد</span></label>
+      <label><input type="radio" name="ptype" value="sizes"><span>أكثر من حجم</span></label>
+      <label><input type="radio" name="ptype" value="text"><span>نص (حسب الحجم)</span></label>
+    </div>
+    <div id="pOne" class="two">
+      <div><label for="fPrice">السعر (درهم)</label><input id="fPrice" type="number" step="0.5" min="0" inputmode="decimal"></div>
+      <div><label for="fOld">السعر قبل الخصم (اختياري)</label><input id="fOld" type="number" step="0.5" min="0" inputmode="decimal"></div>
+    </div>
+    <div id="pSizes" class="hide">
+      <div id="sizesList"></div>
+      <button type="button" class="btn ghost sm" id="addSize" style="margin-top:8px">+ إضافة حجم</button>
+      <p class="hint">مثال: 250 غرام 45 ، 500 غرام 85 ، كيلو 160</p>
+    </div>
+    <div id="pText" class="hide">
+      <label for="fTxt">النص</label><input id="fTxt" type="text" placeholder="السعر حسب الحجم">
+    </div>
+
+    <label for="fDesc">وصف (اختياري)</label>
+    <textarea id="fDesc" placeholder="مثال: 250 غرام"></textarea>
+
+    <label>الصورة</label>
+    <div class="imgbox">
+      <img id="fPrev" alt="">
+      <div>
+        <input id="fImg" type="file" accept="image/*">
+        <button type="button" class="btn red sm" id="rmImg" style="margin-top:6px">إزالة الصورة</button>
+        <p class="hint">الصورة تُضغط تلقائياً قبل الرفع</p>
+      </div>
+    </div>
+    <label class="chk"><input type="checkbox" id="fActive" checked> ظاهر في المنيو</label>
+
+    <div class="acts">
+      <button class="btn" id="saveItem">حفظ</button>
+      <button type="button" class="btn ghost" data-close>إلغاء</button>
+    </div>
+  </form>
+</div>
+
+<!-- نافذة القسم -->
+<div class="modal hide" id="secModal">
+  <form class="sheet" id="secForm">
+    <h3 id="secTitle">قسم جديد</h3>
+    <label for="sName">اسم القسم</label>
+    <input id="sName" type="text" required>
+    <label for="sNote">ملاحظة تحت العنوان (اختياري)</label>
+    <input id="sNote" type="text" placeholder="مثال: متوفر بكميات محدودة">
+    <label class="chk"><input type="checkbox" id="sList"> عرض كقائمة بدون صور</label>
+    <div class="acts">
+      <button class="btn" id="saveSec">حفظ</button>
+      <button type="button" class="btn ghost" data-close>إلغاء</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== إعدادات منيو راكان =====================
+   1) رقم الواتساب: بدون صفر البداية ومع مفتاح الدولة 971
+   2) رقم الاتصال: كما يُكتب في الجوال
+   3) بيانات Supabase: من لوحة Supabase ← Project Settings ← API
+      انسخ Project URL و anon public key والصقهم هنا
+   ================================================================ */
+window.CONFIG = {
+  WHATSAPP: "971501421400",
+  CALL: "0501421400",
+  SUPABASE_URL: "https://iekotptltmkjmieauhqc.supabase.co",
+  SUPABASE_KEY: "sb_publishable_35u5V1apSr2-DCpjp8ltmg_gIJzhXEN"
+};
+
+</script>
+<script>
+// بيانات المنيو الافتراضية (تُستخدم إذا ما تم ربط Supabase أو كانت قاعدة البيانات فارغة)
+window.DEFAULT_MENU = [
+ {id:"tea", t:"الشاي", items:[
+  {n:"شاي ركان الملكي", p:85, img:"img/royal.jpg"},
+  {n:"شاي الغزال الأحمر", p:65, img:"img/ghazal.jpg"},
+  {n:"توليفة شاي الضيافة", p:95, img:"img/diyafa.jpg"},
+ ]},
+];
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.79.0/dist/umd/supabase.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const toast=(m)=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600)};
+const imgUrl=v=>{if(!v)return'';const p=/[\/.]/.test(v)?v:'img/'+v+'.jpg';return (window.IMGS&&IMGS[p])||p};
+const C=window.CONFIG||{};
+let sb=null, SECS=[], ITEMS=[], editId=null, editSecId=null, newBlob=null, removeImg=false;
+
+if(!C.SUPABASE_URL||!/^https:/.test(C.SUPABASE_URL)){
+  $('loginErr').textContent='لازم تحط رابط Supabase والمفتاح في أول الملف (CONFIG) أولاً';
+  $('loginBtn').disabled=true;
+}else{
+  sb=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY);
+  sb.auth.getSession().then(({data})=>{if(data.session)enter(data.session.user)});
+}
+
+$('loginForm').onsubmit=async e=>{
+  e.preventDefault(); $('loginErr').textContent=''; $('loginBtn').disabled=true;
+  const {data,error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});
+  $('loginBtn').disabled=false;
+  if(error){$('loginErr').textContent=/Invalid/i.test(error.message)?'كلمة المرور غلط':error.message;return}
+  enter(data.user);
+};
+$('logout').onclick=async()=>{await sb.auth.signOut();location.reload()};
+
+async function enter(user){
+  const {data,error}=await sb.from('rakan_admins').select('email').ilike('email',user.email).maybeSingle();
+  if(error||!data){await sb.auth.signOut();$('loginErr').textContent='هذا الحساب ما عنده صلاحية المشرف';return}
+  $('loginView').classList.add('hide'); $('appView').classList.remove('hide');
+  load();
+}
+
+async function load(){
+  const [s,i]=await Promise.all([
+    sb.from('rakan_sections').select('*').order('sort').order('id'),
+    sb.from('rakan_items').select('*').order('sort').order('id')]);
+  if(s.error||i.error){toast('خطأ في التحميل: '+(s.error||i.error).message);return}
+  SECS=s.data; ITEMS=i.data; draw();
+}
+
+function priceText(it){
+  if(it.sizes&&it.sizes.length) return it.sizes.map(z=>`${z.label} ${z.price}`).join(' · ')+' درهم';
+  if(it.price_text) return it.price_text;
+  if(it.price!=null) return `${it.price} درهم`+(it.old_price?` (بدلاً من ${it.old_price})`:'');
+  return 'بدون سعر';
+}
+function draw(){
+  $('seedBox').classList.toggle('hide',SECS.length>0);
+  $('list').innerHTML=SECS.map((s,si)=>{
+    const its=ITEMS.filter(i=>i.section_id===s.id);
+    return `<div class="sec"><div class="sec-h">
+      <div class="mv"><button data-a="secup" data-id="${s.id}" ${si?'':'disabled'} aria-label="لأعلى">▲</button><button data-a="secdown" data-id="${s.id}" ${si<SECS.length-1?'':'disabled'} aria-label="لأسفل">▼</button></div>
+      <h2>${esc(s.title)}<small>${its.length} صنف${s.is_list?' · قائمة':''}</small></h2>
+      <button class="btn ghost sm" data-a="secedit" data-id="${s.id}">تعديل</button>
+      <button class="btn red sm" data-a="secdel" data-id="${s.id}">حذف</button></div>
+      ${its.length?its.map((it,ii)=>`<div class="item${it.active?'':' off'}">
+        <div class="mv"><button data-a="up" data-id="${it.id}" ${ii?'':'disabled'} aria-label="لأعلى">▲</button><button data-a="down" data-id="${it.id}" ${ii<its.length-1?'':'disabled'} aria-label="لأسفل">▼</button></div>
+        ${it.image_url?`<img class="th" src="${esc(imgUrl(it.image_url))}" alt="" loading="lazy">`:`<div class="th none">بدون صورة</div>`}
+        <div class="info"><b>${esc(it.name)}</b><span>${esc(priceText(it))}</span></div>
+        <div class="ia">
+          <button class="btn ghost sm" data-a="toggle" data-id="${it.id}">${it.active?'إخفاء':'إظهار'}</button>
+          <button class="btn sm" data-a="edit" data-id="${it.id}">تعديل</button>
+          <button class="btn red sm" data-a="del" data-id="${it.id}">حذف</button>
+        </div></div>`).join(''):'<div class="emptysec">لا توجد أصناف في هذا القسم</div>'}
+    </div>`}).join('');
+}
+
+$('list').onclick=async e=>{
+  const b=e.target.closest('button[data-a]'); if(!b) return;
+  const id=+b.dataset.id, a=b.dataset.a;
+  if(a==='edit') return openItem(ITEMS.find(x=>x.id===id));
+  if(a==='secedit') return openSec(SECS.find(x=>x.id===id));
+  if(a==='toggle'){const it=ITEMS.find(x=>x.id===id);
+    const {error}=await sb.from('rakan_items').update({active:!it.active}).eq('id',id);
+    if(error)return toast(error.message); toast(it.active?'تم إخفاء الصنف':'تم إظهار الصنف'); return load();}
+  if(a==='del'){const it=ITEMS.find(x=>x.id===id); if(!confirm(`حذف «${it.name}» نهائياً؟`))return;
+    const {error}=await sb.from('rakan_items').delete().eq('id',id); if(error)return toast(error.message);
+    delFile(it.image_url); toast('تم حذف الصنف'); return load();}
+  if(a==='secdel'){const s=SECS.find(x=>x.id===id); const n=ITEMS.filter(i=>i.section_id===id).length;
+    if(!confirm(n?`حذف قسم «${s.title}» مع ${n} صنف داخله نهائياً؟`:`حذف قسم «${s.title}»؟`))return;
+    const {error}=await sb.from('rakan_sections').delete().eq('id',id); if(error)return toast(error.message);
+    toast('تم حذف القسم'); return load();}
+  if(a==='up'||a==='down'){const it=ITEMS.find(x=>x.id===id); const its=ITEMS.filter(i=>i.section_id===it.section_id);
+    return reorder('rakan_items',its,its.indexOf(it),a==='up'?-1:1);}
+  if(a==='secup'||a==='secdown'){const s=SECS.find(x=>x.id===id); return reorder('rakan_sections',SECS,SECS.indexOf(s),a==='secup'?-1:1);}
+};
+async function reorder(table,arr,idx,dir){
+  const j=idx+dir; if(j<0||j>=arr.length)return;
+  const list=arr.slice(); [list[idx],list[j]]=[list[j],list[idx]];
+  const ups=list.map((x,i)=>sb.from(table).update({sort:i*10}).eq('id',x.id));
+  const res=await Promise.all(ups); const er=res.find(r=>r.error); if(er)toast(er.error.message);
+  load();
+}
+function delFile(url){
+  if(!url||!url.includes('/rakan-images/'))return;
+  const path=decodeURIComponent(url.split('/rakan-images/')[1]||''); if(path) sb.storage.from('rakan-images').remove([path]);
+}
+
+/* ===== نافذة الصنف ===== */
+const ptype=()=>document.querySelector('input[name=ptype]:checked').value;
+function showP(){const t=ptype();$('pOne').classList.toggle('hide',t!=='one');$('pSizes').classList.toggle('hide',t!=='sizes');$('pText').classList.toggle('hide',t!=='text');}
+document.querySelectorAll('input[name=ptype]').forEach(r=>r.onchange=()=>{showP();if(ptype()==='sizes'&&!$('sizesList').children.length){addSizeRow();addSizeRow();}});
+function addSizeRow(l='',p=''){
+  const d=document.createElement('div');d.className='sz';
+  d.innerHTML=`<input type="text" placeholder="الحجم (مثل: 500 غرام)" value="${esc(l)}"><input type="number" step="0.5" min="0" inputmode="decimal" placeholder="السعر" value="${esc(p)}"><button type="button" aria-label="حذف الحجم">✕</button>`;
+  d.querySelector('button').onclick=()=>d.remove(); $('sizesList').appendChild(d);
+}
+$('addSize').onclick=()=>addSizeRow();
+
+function openItem(it){
+  if(!SECS.length){toast('أضف قسم أولاً');return}
+  editId=it?it.id:null; newBlob=null; removeImg=false;
+  $('itemTitle').textContent=it?'تعديل صنف':'صنف جديد';
+  $('fSec').innerHTML=SECS.map(s=>`<option value="${s.id}">${esc(s.title)}</option>`).join('');
+  $('fSec').value=it?it.section_id:SECS[0].id;
+  $('fName').value=it?it.name:''; $('fPrice').value=it&&it.price!=null?it.price:''; $('fOld').value=it&&it.old_price!=null?it.old_price:'';
+  $('fTxt').value=it?it.price_text||'':''; $('fDesc').value=it?it.description||'':''; $('fActive').checked=it?it.active:true;
+  $('sizesList').innerHTML=''; let t='one';
+  if(it&&it.sizes&&it.sizes.length){t='sizes';it.sizes.forEach(z=>addSizeRow(z.label,z.price));}
+  else if(it&&it.price_text&&it.price==null)t='text';
+  document.querySelector(`input[name=ptype][value=${t}]`).checked=true; showP();
+  $('fImg').value=''; setPrev(it?imgUrl(it.image_url):'');
+  $('itemModal').classList.remove('hide');
+}
+function setPrev(src){$('fPrev').src=src||'img/emblem-brown.png';$('fPrev').style.opacity=src?1:.35}
+$('fImg').onchange=async()=>{const f=$('fImg').files[0];if(!f)return;
+  try{newBlob=await compress(f);removeImg=false;setPrev(URL.createObjectURL(newBlob));}catch{toast('ما قدرنا نقرأ الصورة')}};
+$('rmImg').onclick=()=>{newBlob=null;removeImg=true;$('fImg').value='';setPrev('')};
+
+function compress(file,max=1000,q=.84){return new Promise((res,rej)=>{const img=new Image();
+  img.onload=()=>{const s=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');
+    c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+    x.drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(),'image/jpeg',q);URL.revokeObjectURL(img.src)};
+  img.onerror=rej;img.src=URL.createObjectURL(file)})}
+
+$('itemForm').onsubmit=async e=>{
+  e.preventDefault(); const btn=$('saveItem'); btn.disabled=true; btn.textContent='جاري الحفظ…';
+  try{
+    const t=ptype(); const num=v=>v===''?null:Number(v);
+    const row={section_id:+$('fSec').value,name:$('fName').value.trim(),description:$('fDesc').value.trim()||null,active:$('fActive').checked,
+      price:null,old_price:null,sizes:null,price_text:null};
+    if(t==='one'){row.price=num($('fPrice').value);row.old_price=num($('fOld').value);if(row.price==null)throw new Error('اكتب السعر');}
+    if(t==='sizes'){row.sizes=[...$('sizesList').children].map(d=>{const [a,b]=d.querySelectorAll('input');return{label:a.value.trim(),price:num(b.value)}}).filter(z=>z.label&&z.price!=null);
+      if(!row.sizes.length)throw new Error('أضف حجم واحد على الأقل مع سعره');}
+    if(t==='text'){row.price_text=$('fTxt').value.trim()||'السعر حسب الحجم';}
+    const old=editId?ITEMS.find(x=>x.id===editId):null;
+    if(newBlob){
+      const path=`items/${Date.now()}-${Math.random().toString(36).slice(2,8)}.jpg`;
+      const up=await sb.storage.from('rakan-images').upload(path,newBlob,{contentType:'image/jpeg'});
+      if(up.error)throw up.error;
+      row.image_url=sb.storage.from('rakan-images').getPublicUrl(path).data.publicUrl;
+      if(old)delFile(old.image_url);
+    }else if(removeImg){row.image_url=null;if(old)delFile(old.image_url);}
+    let r;
+    if(old) r=await sb.from('rakan_items').update(row).eq('id',editId);
+    else{const its=ITEMS.filter(i=>i.section_id===row.section_id);row.sort=(its.length?Math.max(...its.map(i=>i.sort||0)):0)+10;
+      r=await sb.from('rakan_items').insert(row);}
+    if(r.error)throw r.error;
+    $('itemModal').classList.add('hide'); toast(old?'تم حفظ التعديل':'تمت إضافة الصنف'); load();
+  }catch(err){toast(err.message||'صار خطأ')}
+  btn.disabled=false; btn.textContent='حفظ';
+};
+
+/* ===== نافذة القسم ===== */
+function openSec(s){
+  editSecId=s?s.id:null; $('secTitle').textContent=s?'تعديل قسم':'قسم جديد';
+  $('sName').value=s?s.title:''; $('sNote').value=s?s.note||'':''; $('sList').checked=s?s.is_list:false;
+  $('secModal').classList.remove('hide');
+}
+$('secForm').onsubmit=async e=>{
+  e.preventDefault(); const row={title:$('sName').value.trim(),note:$('sNote').value.trim()||null,is_list:$('sList').checked};
+  let r; if(editSecId) r=await sb.from('rakan_sections').update(row).eq('id',editSecId);
+  else{row.sort=(SECS.length?Math.max(...SECS.map(s=>s.sort||0)):0)+10; r=await sb.from('rakan_sections').insert(row);}
+  if(r.error)return toast(r.error.message);
+  $('secModal').classList.add('hide'); toast(editSecId?'تم حفظ القسم':'تمت إضافة القسم'); load();
+};
+
+$('addItem').onclick=()=>openItem(null);
+$('addSec').onclick=()=>openSec(null);
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.add('hide'));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.add('hide')}));
+
+/* ===== استيراد المنيو الحالي ===== */
+$('seedBtn').onclick=async()=>{
+  const btn=$('seedBtn'); btn.disabled=true; btn.textContent='جاري الاستيراد…';
+  try{
+    const M=window.DEFAULT_MENU;
+    for(let si=0;si<M.length;si++){
+      const s=M[si];
+      const {data,error}=await sb.from('rakan_sections').insert({title:s.t,note:s.note||null,is_list:!!s.list,sort:si*10}).select().single();
+      if(error)throw error;
+      const rows=[];
+      for(let ii=0;ii<s.items.length;ii++){const it=s.items[ii]; let url=null;
+        if(it.img){btn.textContent=`جاري رفع الصور… ${it.n}`;
+          const blob=await (await fetch(imgUrl(it.img))).blob();
+          const path=`seed/${it.img.replace(/^.*\//,'')}`;
+          const up=await sb.storage.from('rakan-images').upload(path,blob,{contentType:'image/jpeg',upsert:true});
+          if(up.error)throw up.error;
+          url=sb.storage.from('rakan-images').getPublicUrl(path).data.publicUrl;}
+        rows.push({section_id:data.id,name:it.n,price:it.p??null,old_price:it.old??null,
+          sizes:it.sizes?it.sizes.map(z=>({label:z[0],price:z[1]})):null,price_text:it.txt||null,description:it.d||null,
+          image_url:url,sort:ii*10,active:true});}
+      const r=await sb.from('rakan_items').insert(rows); if(r.error)throw r.error;
+    }
+    toast('تم استيراد المنيو'); load();
+  }catch(err){toast('خطأ: '+err.message)}
+  btn.disabled=false; btn.textContent='استيراد المنيو الحالي';
+};
+</script>
+</body>
+</html>

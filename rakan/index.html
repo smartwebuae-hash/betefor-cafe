@@ -173,9 +173,48 @@ footer{color:var(--ink)}
 .links>.link-btn:nth-child(n+2){animation-delay:calc(.15s + .05s * var(--i,0))}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.link-btn,.link-btn::after{animation:none!important}}
+
+/* ===== Tea-branch background ===== */
+html{background:#f4efe3}
+body{background:linear-gradient(135deg,#f7f3ea,#efe8d8,#f6f1e6,#ece3d0,#f7f3ea)!important;background-size:400% 400%!important;background-attachment:fixed!important}
+.branches{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.branches img{position:absolute;height:auto;opacity:.92;filter:drop-shadow(0 6px 10px rgba(40,60,20,.12));will-change:transform}
+.branches .l{left:-6px;transform-origin:0 50%;animation:swayL var(--t,7s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+.branches .r{right:-6px;transform-origin:100% 50%;animation:swayR var(--t,7s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+.b-tl{top:62px;width:clamp(78px,22vw,170px);--t:7s}
+.b-tr{top:56px;width:clamp(56px,15vw,118px);--t:7s}
+.b-ml{top:40%;width:clamp(64px,17vw,130px);--t:8.5s;--dl:-2s}
+.b-mr{top:50%;width:clamp(74px,20vw,150px);--t:8.5s;--dl:-2s}
+.b-bl{bottom:-4px;width:clamp(80px,22vw,175px);--t:6.5s;--dl:-1s}
+.b-br{bottom:-4px;width:clamp(80px,22vw,175px);--t:6.5s;--dl:-1s}
+.branches .b-bl,.branches .b-br{transform-origin:50% 100%}
+@keyframes swayL{0%,100%{transform:rotate(0) translateY(0)}50%{transform:rotate(4deg) translateY(-4px)}}
+@keyframes swayR{0%,100%{transform:rotate(0) translateY(0)}50%{transform:rotate(-4deg) translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.branches img{animation:none!important}}
+main,footer{position:relative;z-index:1}
+
+/* ===== Brown transparent glass buttons ===== */
+.link-btn{color:#fff!important;
+  background:linear-gradient(145deg,rgba(125,60,30,.74) 0%,rgba(98,45,22,.66) 55%,rgba(78,34,16,.72) 100%)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);
+  border:1px solid rgba(255,235,215,.28)!important;border-top-color:rgba(255,240,225,.55)!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.25),0 10px 26px rgba(80,35,15,.25)!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.link-btn::before{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0))!important}
+.link-btn::after{background:linear-gradient(105deg,transparent,rgba(255,255,255,.28),transparent)!important}
+.link-btn:hover{border-color:rgba(255,235,215,.5)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.3),0 16px 32px rgba(80,35,15,.32)!important}
+.link-btn .label small{opacity:.8}
+.link-btn .icon{color:#fff!important;background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.35)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.25)!important}
+.links>.link-btn:first-child{background:linear-gradient(135deg,rgba(120,55,28,.82),rgba(85,38,18,.8))!important}
+.link-btn.soon{opacity:.72}
 </style>
 </head>
 <body>
+<div class="branches" aria-hidden="true">
+  <img class="l b-tl" src="img/br-tl.webp" alt=""><img class="r b-tr" src="img/br-tr.webp" alt="">
+  <img class="l b-ml" src="img/br-ml.webp" alt=""><img class="r b-mr" src="img/br-mr.webp" alt="">
+  <img class="l b-bl" src="img/br-bl.webp" alt=""><img class="r b-br" src="img/br-br.webp" alt="">
+</div>
 
 <header>
   <div class="bar">
